@@ -39,13 +39,12 @@ def monopoly_price():
 if __name__ == "__main__":
     price = 2
     rival_price = 2
-    print(demand(price, rival_price))
-    print(profit(price, rival_price))
-    print(best_reply(2))
-    print(best_reply(1.1))
 
     print("Nash price starting from 2:", nash_price(2))
     print("Nash price starting from 1.1:", nash_price(1.1))
     print("Combined profit at 1.473:", 2 * profit(1.473, 1.473))
     print("Combined profit at 1.7:", 2 * profit(1.7, 1.7))
     print("Team price:", monopoly_price())
+    cheat_price = best_reply(1.925)
+    print("Profit for cheat price against 1.925:", profit(cheat_price,1.925))
+    print("Profit for 1.925 against cheat price:", profit(1.925,cheat_price))

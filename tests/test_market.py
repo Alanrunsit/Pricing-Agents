@@ -1,14 +1,14 @@
 """Tests for market.py.
 
-Alan wrote all of market.py.
-An AI assistant (Claude) wrote all of the tests in this file.
+Alan wrote market.py, with VS Code autocomplete.
+The tests in this file are AI-written.
 
 Run from the project folder with:  python -m pytest
 """
 
 import pytest
 
-from market import best_reply, demand, nash_price, profit
+from market import best_reply, demand, monopoly_price, nash_price, profit
 
 
 def test_equal_split_when_everything_is_equally_attractive():
@@ -80,3 +80,16 @@ def test_nobody_wants_to_leave_the_nash_price():
     # The best reply to the Nash price is the Nash price itself.
     price = nash_price(2.0)
     assert best_reply(price) == pytest.approx(price)
+
+
+def test_monopoly_price_maximizes_combined_profit():
+    price = monopoly_price()
+    team_profit = 2 * profit(price, price)
+
+    assert price > nash_price(2.0)
+    assert team_profit > 2 * profit(1.473, 1.473)
+    assert team_profit > 2 * profit(1.7, 1.7)
+
+
+def test_monopoly_price_matches_published_value():
+    assert monopoly_price() == pytest.approx(1.925, abs=0.002)

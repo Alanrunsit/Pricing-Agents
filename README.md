@@ -43,7 +43,7 @@ python -m pytest
 
 - A small `mu` makes customers sensitive to price.
 - Nobody moves from 1.473 because the best reply to 1.473 is also 1.473, which means changing the price won't improve your profit.
-- Keeping a high price is hard even though both firms like it. Undercutting even slightly increases your own profit while lowering your rival's. Against a rival at 1.925, cutting to 1.662 raises your profit from 0.337 to 0.412, while your rival's drops from 0.337 to 0.201. This causes a cycle of undercutting your competitor to maximize your profits while your competitor faces the consequence.
+- Keeping a high price is hard even though both firms like it. Undercutting even slightly increases your own profit while lowering your rival's. Against a rival at 1.925, cutting to 1.662 raises your profit from 0.337 to 0.412, while your rival's drops from 0.337 to 0.201. This causes a cycle of undercutting your competitor to maximize your profits while your competitor faces the consequence. The cycle doesn't go on forever: it stops at 1.473, where undercutting no longer pays.
 
 ## Who wrote what
 

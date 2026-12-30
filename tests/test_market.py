@@ -1,7 +1,7 @@
 """Tests for market.py.
 
-Alan wrote market.py and the best_reply tests.
-An AI assistant (Claude) wrote the demand and profit tests.
+Alan wrote all of market.py.
+An AI assistant (Claude) wrote all of the tests in this file.
 
 Run from the project folder with:  python -m pytest
 """

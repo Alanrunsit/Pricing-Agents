@@ -8,7 +8,7 @@ Run from the project folder with:  python -m pytest
 
 import pytest
 
-from market import best_reply, demand, profit
+from market import best_reply, demand, nash_price, profit
 
 
 def test_equal_split_when_everything_is_equally_attractive():
@@ -66,3 +66,17 @@ def test_best_reply_beats_nearby_prices():
     best = best_reply(1.8)
     assert profit(best, 1.8) > profit(best - 0.05, 1.8)
     assert profit(best, 1.8) > profit(best + 0.05, 1.8)
+
+
+def test_nash_price_matches_published_value():
+    assert nash_price(2.0) == pytest.approx(1.473, abs=0.002)
+
+
+def test_nash_price_does_not_depend_on_the_start():
+    assert nash_price(1.1) == pytest.approx(nash_price(2.0), abs=0.002)
+
+
+def test_nobody_wants_to_leave_the_nash_price():
+    # The best reply to the Nash price is the Nash price itself.
+    price = nash_price(2.0)
+    assert best_reply(price) == pytest.approx(price)

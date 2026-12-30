@@ -22,11 +22,28 @@ def best_reply(rival_price):
     profits = profit(prices, rival_price)
     return prices[np.argmax(profits)]
 
+def nash_price(start):
+    x = start
+    for i in range(100):
+        x = best_reply(x)
+    return x
+
 if __name__ == "__main__":
     price = 2
     rival_price = 2
     print(demand(price, rival_price))
     print(profit(price, rival_price))
-    print(best_reply(1.1))
     print(best_reply(2))
+    print(best_reply(1.1))
 
+    x = 2
+    for i in range(10):
+        x = best_reply(x)
+        print(x)
+
+    x = 1.1
+    for i in range(10):
+        x = best_reply(x)
+        print(x)
+    print("Nash price starting from 2:", nash_price(2))
+    print("Nash price starting from 1.1:", nash_price(1.1))
